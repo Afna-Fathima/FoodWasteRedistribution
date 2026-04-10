@@ -1,0 +1,50 @@
+# config.yaml — Platform Configuration
+# =====================================
+# Edit these values before deployment.
+
+coordinator:
+  primary:
+    node_id: 1
+    host: "localhost"
+    port: 5000
+  backup:
+    node_id: 2
+    host: "localhost"
+    port: 5001
+  heartbeat_timeout_seconds: 15
+  health_check_interval_seconds: 5
+  consistency_model: "eventual"   # Options: eventual | strong
+
+workers:
+  - id: 1
+    city: "Chennai"
+    host: "localhost"
+    port: 6001
+  - id: 2
+    city: "Mumbai"
+    host: "localhost"
+    port: 6002
+  - id: 3
+    city: "Delhi"
+    host: "localhost"
+    port: 6003
+
+message_queue:
+  capacity: 1000
+  propagation_interval_ms: 50
+  dead_letter_max_retries: 3
+
+security:
+  token_expiry_seconds: 3600
+  max_failed_attempts: 5
+  lockout_seconds: 300
+  rate_limit_requests_per_minute: 60
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(name)s] %(levelname)s: %(message)s"
